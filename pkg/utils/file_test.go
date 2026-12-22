@@ -164,3 +164,9 @@ func TestSetupExecFile(t *testing.T) {
 		require.Equal(t, destContent, string(content))
 	})
 }
+
+func TestFileExistsNonNotExistError(t *testing.T) {
+	if FileExists("/dev/null/child") {
+		t.Fatal("expected false when os.Stat returns ENOTDIR")
+	}
+}
